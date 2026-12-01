@@ -120,7 +120,7 @@ py_Segment Update_Music, Free
         bcc @play        
 
             lda #$00 ;Silence. 
-            sta APU_Channel_Enable
+            sta APU_Channel_Enable ;$4015
             rts
 
 
@@ -164,6 +164,9 @@ py_Segment Update_Music, Free
                 @dmc:            
                     Inline DMC_Update_Regs  ;Internal Tail Calls rts from Update_Music   
     rts
+
+
+
 
     Noise_Update_Regs:
         dex ;Secondary (Crash, Snare, Etc, Anything w/ the "Musical"/"Complex" type that are usually longer.)

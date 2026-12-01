@@ -62,7 +62,7 @@ Loop Scale_Demo_Sq1
 ;============================================================
 
 Channel Scale_Demo_Tri
-    Header A0, T_2f__d12
+    Header A0, T_2f_8v__d12
 
 
         Notes 8th,rest
@@ -89,7 +89,7 @@ Loop Scale_Demo_Tri
 
 
 Channel Scale_Demo_dmc
-    Header B0, T_2f__d12
+    Header B0, T_2f_8v__d12
 
 
         Notes 8th,rest

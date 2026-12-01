@@ -23,11 +23,8 @@ In_pySegment .set 0
 
 	.endif
 
-	.if In_pySegment
-		.error "Already in py_Segment"
-	.else
-		In_pySegment .set 1
-	.endif
+
+	In_pySegment .set In_pySegment + 1
 
 
 .endmacro
@@ -48,7 +45,7 @@ In_pySegment .set 0
 	.endif
 
 	.if In_pySegment
-		In_pySegment .set 0
+		In_pySegment .set In_pySegment - 1
 	.else
 		.error "Not in a py_Segment"
 	.endif
@@ -60,7 +57,7 @@ In_pyIgnore .set 0
 .macro py_Ignore
 
 	.if In_pyIgnore
-		.error "Already in py_Ignore"
+		;.error "Already in py_Ignore"
 	.else
 		In_pyIgnore .set 1
 	.endif

@@ -1,7 +1,7 @@
 ;============================================================
 ; Vibrato
 ;============================================================
-
+ 
     ; Up to 3 vibrato cycles can be defined. A fourth is hardcoded as No Vibrato
         ; If you want to define your own cycles, see the README for details 
 
@@ -23,7 +23,7 @@
         ; are therefore 0 and -1.
 
     ;
-    Vibrato_Cycle Vib_None
+    Vibrato_Cycle Vib_None ;And Vib_Hoot for a special case over-ride
     Vibrato_Cycle Vib_Fast,     4,6,4,      -4,-6,-4
     Vibrato_Cycle Vib_Med,    4,6,6,4,      -4,-6,-6,-4
     Vibrato_Cycle Vib_Slow, 2,4,6,6,4,2, -2,-4,-6,-6,-4,-2
@@ -128,219 +128,242 @@
         Vib_Shallow      = 2
         Vib_Very_Shallow = 3
 
-    ;============================================================
-    ;Bank 0 Primary Instruments
-    ;============================================================
-        Env_Bank "Init_Index", 0
+ 
+    ;CHATGPTS INITIAL ATTEMPT.
+        ;Lots of fixing to be done
 
-        ;========================================================
-        ; Lead Envs
-        ;========================================================
-
-            ;50% Lead
-            Env "4b", Lead_sqr_s5_v12_1f, \
-                $90, -$14, $50, \
-                _d50, _1f, _d50, \
-                Vib_Slow, Long_Delay, \
-                dmc_d25
-
-            T_1f_v12__d25 .set Lead_sqr_s5_v12_1f
+        ;Also, the volumes no longer need to be stored as -1st frame vlaues.
 
 
-            ;25% Lead
-            Env "3b", Lead_12to25_s6_v12, \
-                $90, -$1c, $60, \
-                _d12, _0f, _d25, \
-                Vib_Slow, Short_Delay
-
-            ;
-
-            ;12.5% Lead
-            Env "4b", Lead_d12_s7_v8_1f, \
-                $b0, -$14, $70, \
-                _d12, _1f, _d12, \
-                Vib_Med, Long_Delay, \
-                dmc_d12
-
-            T_1f_v8__d12 .set Lead_d12_s7_v8_1f
+    ; Have it rewreite the 3b and 4b envs, ditch the unused params.
 
 
-        ;========================================================
-        ; Percussive Envs
-        ;========================================================
-
-            ;50%
-            Env "6b", Lead_sqr_13_0, \
-                $d0, -$20, $64, -$0c, $00, \
-                _d50, atk_4, _d50, _0f, _d50, \
-                Vib_None, No_Delay, \
-                dmc_d25
-            T_M11 .set Lead_sqr_13_0
-            ;Plays max 11 frames.
-
-            ;25%
-            Env "5b", Pad_d75_10_0, \
-                $a0, -$14, $58, -$08, $00, \
-                _d75, atk_4, _d75, _0f, _d75, \
-                Vib_None, No_Delay
-            ;
-
-            ;12.5%
-            Env "5b", Pad_d12_8_0, \
-                $b0, -$14, $3c, -$04, $00, \
-                _d12, atk_4, _d12, _0f, _d12, \
-                Vib_None, No_Delay
-            ;
-
-        ;========================================================
-        ; Pad Envs
-        ;========================================================
-
-            ;50% Pad
-            Env "4b", Pad_sqr_s3_v8, \
-                $60, -$14, $30, \
-                _d50, _0f, _d50, \
-                Vib_Med, Long_Delay, \
-                dmc_d25
-
-            T_0f_v8__d25 .set Pad_sqr_s3_v8
+    ;==============================
+    ;Bank 0 
+    ;==============================
+    Env_Bank "Starting_Index", $0e ;3b Tri + Noise
 
 
-            ;25% Pad
-            Env "4b", Pad_d25_8_3_v12, \
-                $80, -$10, $30, \
-                _d25, _0f, _d25, \
-                Vib_Slow, No_Delay, \
-                dmc_d25
-
-            T_0f_v12__d25 .set Pad_d25_8_3_v12
-
-
-            ;12.5% Pad
-            Env "4b", Pad_d12_s3_v8, \
-                $60, -$10, $40, \
-                _d12, _0f, _d12, \
-                Vib_Med, Med_Delay, \
-                dmc_d12
-
-            T_0f_v8__d12 .set Pad_d12_s3_v8
-
-
-        ;========================================================
-        ; Misc Envs
-        ;========================================================
-
-            ;v6 vibrato is very fast. More SFX than musical.
-            Env "4b", Whistle_25to12_v6, \
-                $b0, -$1c, $70, \
-                _d25, _0f, _d12, \
-                Vib_Fast, Short_Delay, \
-                dmc_d25
-
-            T_0f_v6__d25 .set Whistle_25to12_v6
-
-
-            ;Example of an increasing volume Envelope
-            Env "5b", Lead_d25_3_8_6_v12, \
-                $30, +$08, $8c, -$04, $60, \
-                _d25, atk_11, _d25, _0f, _d25, \
-                Vib_Slow, Med_Delay
-
-
-        ;========================================================
-        ; Triangle / Tri-Pulse Envs
-        ;========================================================
-
-            ; Aliased Pulse Envelopes are listed here again.
-
-                ;Triangle, No Cutoff. Pick a Vibrato Speed (Ignores Duty)
-                ; Slow:   T_0f_v12__d25 from Pad_d25_8_3_v12
-                ; Medium: T_0f_v8__d25  from Pad_sqr_s4_v8
-                ; Fast:   T_0f_v6__d25  from Whistle_25to12_v6
-
-                ;Triangle, 1f Cutoff. Pick a Vibrato Speed (Ignores Duty)
-                ; Slow:   T_1f_v12__d25 from Lead_sqr_s5_v12
-                ; Medium: T_1f_v8__d12  from Lead_d12_s7_v8_1f
-                ; Fast:
-            Env "3b", T_1f_v6, \
-                $f0, -$04, $f0, \
-                _d12, _1f, _d12, \
-                Vib_Fast, Short_Delay
-            ;
-
-            ;Tri-Pulse, 25% Duty. Pick Cutoff Time. (Ignores Vibrato)
-            ;0f, 1f, or 2f
-            ; T_0f_v12__d25 from Pad_d25_8_3_v12
-            ; T_1f_v12__d25 from Lead_sqr_s5_v12
-            Env "4b", T_2f__d25, \
-                $f0, -$04, $f0, \
-                _d25, _2f, _d25, \
-                Vib_None, No_Delay, \
-                dmc_d25
-            ;
-
-            ;Tri-Pulse, 12% Duty. Pick Cutoff Time. (Ignores Vibrato)
-            ;0f, 1f, or 2f
-            ; T_0f_v8__d12  from Pad_d12_s3_v8
-            ; T_1f_v12__d25 from Lead_sqr_s5_v12
-            Env "4b", T_2f__d12, \
-                $f0, -$04, $f0, \
-                _d12, _2f, _d12, \
-                Vib_None, No_Delay, \
-                dmc_d12
-
-            ;
-
-            ; 14 / 16 Envelopes of Bank 0 are used.
-            ; The three Triangle-only Envelopes can be moved to another bank more easily to make space.
-            ; A pulse Env could also use a 2f Cutoff and have Triangle alias it.
+        ; First_3b_Env_Index .set Env_Index
 
 
 
+        Env "3b", SFX_Hoot_M8, \
+            $80, -$10, $00, \
+            _d12, _0f, _d12, \
+            Vib_None, No_Delay ;Vib_None is over-ridden with Vib_Hoot for this env only.
 
-    ;============================================================
-    ; Bank 1 Noise Channel
-    ;   Envelopes are automatically handled per-Note by the Noise Channel.
-    ;   The bank is also ignored.
-    ;============================================================
-        Env_Bank
-
-        ;Duty for Noise is irrelevant.
-
-        ;All Noise Envs should end with a sustain volume of Zero.
-            ;Otherwise, it's unintuitive when the channel is silenced.
-
-        Env "5b", Crash_env, \
-            $b0, -$1c, $68, -$04, $00, \
-            _d12, atk_3, _d12, _0f, _d12, \
-            Vib_None, No_Delay
+        ;No_Vib is over-written for this Env ID. Hardcoded check.
 
 
-        Env "5b", Snare_env, \
-            $a0, -$1c, $50, -$10, $00, \
-            _d12, atk_3, _d12, _0f, _d12, \
-            Vib_None, No_Delay
-
-        Env "5b", Cymbal_env, \
-            $20, +$04, $50, -$20, $00, \
-            _d12, atk_14, _d12, _0f, _d12, \
-            Vib_None, No_Delay
-
-    
+        ; Env "3b", Hat_env, \
+        ;     $40, -$40, $00, \
+        ;     _d12, _0f, _d12, \
+        ;     Vib_None, No_Delay
 
         Env "3b", Shaker_env, \
             $a0, -$30, $00, \
             _d12, _0f, _d12, \
             Vib_None, No_Delay
-    
 
-        Env "3b", Hat_env, \
-            $40, -$40, $00, \
-            _d12, _0f, _d12, \
+        ;
+
+    ;==============================
+    ;Bank 1 (Primary)
+    ;==============================
+
+    Env_Bank ;MK64 Primary
+        ;YV Wistle, R Harmony
+
+        Env "3b", Lead_25to12_v6, \
+            $b0, -$30, $70, \
+            _d25, _0f, _d12, \
+            Vib_Fast, Short_Delay
+        T_v6_0f .set Lead_25to12_v6
+
+
+        Env "3b", Pad_sqr_4_0, \
+            $40, -$08, $00, \
+            _d50, _0f, _d50, \
             Vib_None, No_Delay
-    
-    
-;
+
+        T_M7_was_M6 .set Pad_sqr_4_0
+        Hat_env     .set Pad_sqr_4_0 ;Inits $40, uses for one frame.
+
+
+            ;First_DMC_Env_Index .set Env_Index
+
+        Env "4b", Lead_25to12_s6_v8_2f, \
+            $90, -$20, $60, \
+            _d25, _2f, _d12, \
+            Vib_Med, Long_Delay, \
+            dmc_d12
+
+        T_2f_8v__d12 .set Lead_25to12_s6_v8_2f
+
+
+        Env "4b", Pad_sqr_s4, \
+            $70, -$20, $40, \
+            _d50, _0f, _d50, \
+            Vib_Med, Long_Delay, \
+            dmc_d25
+
+        T_0f__d25 .set Pad_sqr_s4
+        
+
+        Env "4b", Lead_sqr_v12_1f, \
+            $90, -$18, $50, \
+            _d50, _1f, _d50, \
+            Vib_Slow, Long_Delay, \
+            dmc_d25
+
+        T_1f_12v__d25 .set Lead_sqr_v12_1f
+
+
+        Env "4b", Pad_d12_s3_v8, \
+            $60, -$10, $30, \
+            _d12, _0f, _d12, \
+            Vib_Med, Med_Delay, \
+            dmc_d12
+        
+        T_0f_v8__d12 .set Pad_d12_s3_v8
+
+
+
+        Env "4b", Pad_d25_8_3_v12, \
+            $80, -$10, $30, \
+            _d25, _0f, _d25, \
+            Vib_Slow, No_Delay, \
+            dmc_d25
+        ;T used by Countdown
+
+
+
+        ;Common d12 Lead
+        Env "4b", Lead_d12_s7_v8_1f, \
+            $b0, -$10, $70, \
+            _d12, _1f, _d12, \
+            Vib_Med, Long_Delay, \
+            dmc_d12
+
+        T_1f_v8__d12 .set Lead_d12_s7_v8_1f
+
+
+        ;/\ No Decay Init / AT_Rate  ;Lead_25to12_v6 is also 3b. Exceeding Max
+
+        ;First_5b_Env_Index .set Env_Index
+            ;with 81-6, max double saves by overlaoding is only 10
+
+
+        ;
+
+        ;KTB Lead
+        Env "6b", Lead_sqr_13_0, \
+            $d0, -$20, $78, -$0c, $00, \
+            _d50, atk_3, _d50, _0f, _d50, \
+            Vib_None, No_Delay, \
+            dmc_d25
+
+        T_M12__d25 .set Lead_sqr_13_0 
+
+
+
+        ;Common D25 Lead
+        Env "6b", Lead_12to25_s6_v12, \
+            $a0, -$20, $7c, -$04, $60, \
+            _d12, atk_2, _d25, _0f, _d25, \
+            Vib_Slow, Short_Delay, \
+            dmc_d25
+
+        ;T used...?
+
+        ;Kalamari D25 Lead
+        Env "6b", Lead_12to25_s6_v12_6f, \
+            $a0, -$20, $7c, -$04, $60, \
+            _d12, atk_2, _d25, _6f, _d25, \
+            Vib_Slow, Short_Delay, \
+            dmc_d25
+
+        T_6f_m5_v12__d25 .set Lead_12to25_s6_v12_6f
+        ;KD / CM Uses _6f Release as a 16th rest.
+
+
+        ; Last_DMC_Env_Index .set Env_Index 
+
+
+
+        Env "5b", Pad_d75_8_0, \
+            $a0, -$18, $60, -$08, $00, \
+            _d75, atk_3, _d75, _0f, _d75, \
+            Vib_None, No_Delay
+
+        ;
+
+
+        ;Banjo
+        Env "5b", Pad_d12_6_0, \
+            $80, -$18, $44, -$04, $00, \
+            _d12, _3f, _d12, _1f, _d12, \
+            Vib_None, No_Delay
+
+        ;
+
+        ;TT_Lead
+        Env "5b", Lead_12to25_4_11_3_v12, \
+            $50, +$1c, $bc, -$04, $30, \
+            _d12, atk_4, _d25, _0f, _d25, \
+            Vib_Slow, Short_Delay
+
+        ;
+        
+
+        ;BC Lead
+        Env "5b", Lead_d25_2_9_6_v12, \
+            $30, +$08, $8c, -$04, $60, \
+            _d25, atk_12, _d25, _0f, _d25, \
+            Vib_Slow, Med_Delay
+
+        ;
+
+        ;Raceway Lead
+        Env "5b", Lead_d12_12_0, \
+            $c0, -$10, $40, -$08, $00, \
+            _d12, atk_5, _d12, _0f, _d12, \
+            Vib_None, No_Delay
+
+        ;
+
+    ;
+
+    ;==============================
+    ;Bank 2
+    ;==============================
+
+    Env_Bank ;5b SFX
+        Env "5b", Crash_env, \
+            $b0, -$20, $68, -$04, $00, \
+            _d12, atk_3, _d12, _0f, _d12, \
+            Vib_None, No_Delay
+
+        ;
+
+        Env "5b", Snare_env, \
+            $a0, -$20, $50, -$10, $00, \
+            _d12, atk_3, _d12, _0f, _d12, \
+            Vib_None, No_Delay
+
+        ;
+
+        ; Last_Sustain_Index .set Env_Index
+        ; Last_Decay_Rate_Index .set Env_Index
+
+
+        Env "5b", Cymbal_env, \
+            $20, $04, $00, -4, 0, \
+            _d12, atk_12 , _d12, _0f, _d12, \
+            Vib_None, No_Delay
+
+ ;
 
 
 ;============================================================
@@ -423,13 +446,13 @@
     Duration_Set _6x2, 3
     Duration_Set _8x2, 4, qtr,qtr,qtr,qtr,qtr,qtr,qtr,qtr
 
-    ;Index $58:
-    Duration_Set _8888, 2
+    Duration_Set _4444, 2, hlf,hlf, hlf,hlf
+
     Duration_Set _6x8, 3
     Duration_Set _8x8, 4, whl,whl, whl,whl, whl,whl, whl,whl
 
-
-
+    Duration_Set _0_00_0_Es, 4, $e0,16th, ;$e0,16th, 16th,$e0, 16th,$e0
+    Duration_Set _00_0_0_4_Es, 5, $e0,16th,16th, $e0,16th, $e0,$b0,16th, $e0,hlf
 
     ; Naming Convention:
     ;   _XXXX    Four repetitions of a note length.

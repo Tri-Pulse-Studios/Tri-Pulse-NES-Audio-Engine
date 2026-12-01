@@ -248,7 +248,7 @@ Reset_Channel:
     lda #$01
     sta Note_Timer,x ;Set so Channel will start over on its first unpaused update.
 
-    sta Ignore_If_Alts_Flag,x  ;Ignore by Default.
+    
     
 
     lda #$00
@@ -258,6 +258,9 @@ Reset_Channel:
     sta Repeat_Counter,x ;Ensure not Repeating.
 
     sta No_Reset_Env_Flag,x ;Ensure Volume is 100% 
+
+
+    sta Ignore_If_Alts_Flag,x  ;MK64 Written to Accept by Default
 
 ;Fallthorugh
     
@@ -416,7 +419,7 @@ All_Music_Opcodes:
         cpy #(Init_Sweep & $f)
             bcc Set_Volume_w_Custom_Ramp ;$f0-$f7
             
-            bne Func_Set_Tempo ;Func_Set_Env_Bank ;$f9
+            bne Func_Set_Env_Bank ;$f9
             ;beq @Init_Sweep ;$f8
 
 

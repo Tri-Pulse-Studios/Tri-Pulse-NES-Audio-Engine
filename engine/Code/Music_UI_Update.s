@@ -226,7 +226,7 @@ nmi:
         and #select
         beq @Double
 
-            ldy #15 ;x16 Speed.
+            ldy #11 ;x16 Speed.
             
         @Double:
         sty $7ff
@@ -262,12 +262,16 @@ Update_Now_Playing:
 
     ;In A= Display Index (+1 of Song Index)
 Update_Track_Cursor:
+    inc $ff
+
     ldx #$80 + TRACK_OFFSET
     lda #_TRACK__
     jsr Set_PPU_ADDR_Display_Word ;OUT X= Track Index
 
     ;BCD two-digit display
+    inx ;Internal is 0-based.
     txa ;lda Track_Index
+
     ldy #'0'-1
     @loop_div10:
         iny
@@ -275,7 +279,7 @@ Update_Track_Cursor:
         bcs @loop_div10
 
 
-    add #'0' +10 +1, clc  ;+10 undos div 10. +1 as Display is 1-based, not 0-based
+    add #'0' +10, clc  ;+10 undos div 10. +1 as Display is 1-based, not 0-based
     sty $2007 ;tens
     sta $2007 ;ones
 
@@ -344,15 +348,17 @@ Display_Word:
     ;and #$7f
     tax ;Trashes Track_Index
 
+
     @loop_word:
-        inx ;pre-inx
-        lda LUT_Words_Text -1 -$80,x 
-            pha
+        lda LUT_Words_Text,x 
+        inx 
+
+        pha
 
             and #$7f ;Confine ASCII Tile Range
-        sta $2007
+            sta $2007
 
-            pla ;Not required by Hardware. Mesen Doesn't mirror though.
+        pla 
         bpl @loop_word
 
 

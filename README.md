@@ -77,16 +77,16 @@ f(t)
    +---------------------------- t
      0    d    2d        1
 ```
-where 
 
-For `1/2 < d < 1`, the waveform is the vertical inversion of the waveform with duty cycle 1-d, similar to how 25% and 75% Pulse waves are inverted.
+For `1/2 < d < 1`, the waveform is the vertical inversion of the waveform with duty cycle `1-d`, similar to how 25% and 75% Pulse waves are inverted.
+
 ### Harmonics Formulae
 
 The magnitude of the n-th harmonics are proportional to:
 
 **Pulse:**
 ```text
-H(n) ∝ |sin(π*n*d)| / n
+H(n) ∝ sin(π*n*d) / n
 ```
 
 **Tri-Pulse:**
@@ -94,20 +94,24 @@ H(n) ∝ |sin(π*n*d)| / n
 H(n) ∝ sin²(π*n*d) / n²
 ```
 
+Note the only major difference is the 1/n vs 1/n² term.
+- The sin²() vs sin() difference only further dampens weaker harmonics.
+
+A Tri-Pulse duty of 50% produces the harmonics of a normal Triangle.
 
 ## Resource Usage
 
 **CPU**
 
-* Average: ~2,000 clock cycles per frame (about 8% CPU usage).
-* 10% Worst: ~4,500 clock cycles per frame (about 15% CPU usage).
+* Average:   ~1,500 clock cycles per frame (~5% CPU usage).
+* Worst 10%: ~2,500cc/f (~8%).
+* Worst 1%:  ~5,000cc/f (~16%).
 
-    VERIFY 
 
 **ROM**
 
-* Engine code and shared data: approximately 2 KB. (Tri-Pulse Samples take only a few hundred.)
-* Typical one-minute song: approximately 300-700 bytes, depending on complexity.
+* Engine code and shared data: approximately 2 KB. (This inlcudes the 390 Bytes for the DMC samples of Tri-Pulse waves.)
+* 1-minute song: typically 300-700 bytes, depending on complexity.
 
 **RAM**
 

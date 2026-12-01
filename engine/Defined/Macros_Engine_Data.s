@@ -269,10 +269,14 @@
                 .error "Incorrect Env Variables."
                 .out .sprintf("Not enough Variables for 6-Byte Env. Received %d, Expected 13.", .paramcount - 2)
                 .out ""
+                .exitmacro
+
             .elseif .not .blank (v14)
                 .error "Incorrect Env Variables."
                 .out .sprintf("Too many Variables for 6-Byte Env. Received %d, Expected 13.", .paramcount - 2)
                 .out ""
+                .exitmacro
+
             .endif
 
             .if first_atk = -1
@@ -303,10 +307,14 @@
                 .error "Incorrect Env Variables."
                 .out .sprintf("Not enough Variables for 5-Byte Env. Received %d, Expected 12.", .paramcount - 2)
                 .out ""
+                .exitmacro
+
             .elseif .not .blank (v13)
                 .error "Incorrect Env Variables."
                 .out .sprintf("Too many Variables for 5-Byte Env. Received %d, Expected 12.", .paramcount - 2)
                 .out ""
+                .exitmacro
+
             .endif
 
             .if first_atk = -1
@@ -332,10 +340,14 @@
                 .error "Incorrect Env Variables."
                 .out .sprintf("Not enough Variables for 4-Byte Env. Received %d, Expected 9.", .paramcount - 2)
                 .out ""
+                .exitmacro
+
             .elseif .not .blank (v10)
                 .error "Incorrect Env Variables."
                 .out .sprintf("Too many Variables for 4-Byte Env. Received %d, Expected 9.", .paramcount - 2)
                 .out ""
+                .exitmacro
+
             .endif
 
             .if (first_atk <> -1) .and last_atk = -1
@@ -361,10 +373,14 @@
                 .error "Incorrect Env Variables."
                 .out .sprintf("Not enough Variables for 3-Byte Env. Received %d, Expected 8.", .paramcount - 2)
                 .out ""
+                .exitmacro
+
             .elseif .not .blank (v9)
                 .error "Incorrect Env Variables."
                 .out .sprintf("Too many Variables for 3-Byte Env. Received %d, Expected 8.", .paramcount - 2)
                 .out ""
+                .exitmacro
+                
             .endif
 
             .if (first_atk <> -1) .and last_atk = -1
@@ -382,6 +398,8 @@
 
         .else
             .error "Invalid Env Size." ;input "6b", "5b", "4b", or "3b" with quotes.
+            .out ""
+            .exitmacro
         .endif
 
         _Name .set Env_Index
@@ -389,6 +407,7 @@
         Env_Index .set Env_Index + 1
 
     .endmacro
+
     .macro Sub_Env Name, atk_vol, atk_rate, dec_vol, dec_rate, sus_vol, atk_duty, atk_len, dec_duty, cutoff, sus_duty, vib_spd, vib_del, dmc_lowest_d25
 
 
@@ -397,7 +416,9 @@
         ;============================================================
 
             .if (Env_Index - Env_Bank_Index) >= $10
-                .out "Env Warning: Envelope exceeds its Bank"
+                .warning "Env Warning: Env exceeds its Bank."
+                .out .sprintf("Env Warning: Env exceeds its Bank. Bank: $%02X Index: $%02X", Env_Bank_Index, Env_Index)
+                .out ""
             .endif
 
             .if Env_Index > $FF
@@ -521,12 +542,13 @@
     .endmacro
 
 
-    .macro Env_Bank Bank_Name, Init_Env_Index
+    .macro Env_Bank _Text_, Init_Env_Index
 
         .ifndef Env_Index
 
             .ifblank Init_Env_Index
-                .fatal "The first Env_Bank needs the starting Env_Index. ie: Env_Bank 'Starting_Index', 0"
+                .error ""
+                .fatal "The first Env_Bank needs the starting Env_Index. Example Usage: Env_Bank \"Starting_Index\", 0"
             .endif
 
             Env_Index .set Init_Env_Index
@@ -534,12 +556,12 @@
         .else
 
             .ifnblank Init_Env_Index
-                .error "Only the first Env_Bank may specify Init_Env_Index."
+                .error "Only the first Env_Bank may specify Starting_Index."
             .endif
 
             .repeat ((16 - (Env_Index & $0F)) & $0F), I
                 Env "Unused", Unused_Env
-            .endrepeat
+            .endrepeat ;Set Env_Index to $X0 of next bank.
 
         .endif
 

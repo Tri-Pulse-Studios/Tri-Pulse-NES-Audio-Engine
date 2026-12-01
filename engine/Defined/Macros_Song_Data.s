@@ -766,7 +766,7 @@
         ;Legacy macro Name support. Depreciate.
     .macro Env_Change _Env, Supress_Warning
 
-        .warning "Set_Env Warning: Legacy Syntax Used."
+        .warning "Set_Env Warning: Legacy Syntax."
         .out "Set_Env Warning: Legacy Syntax Used. Use Set_Env <_Env> instead."
         .out ""
 
@@ -1121,8 +1121,10 @@
                             v11, v12, v13, v14, v15, \
                             v16, v17, v18, v19, v20
 
-            ; emit Song Data
-            .include .concat(SONG_DATA_DIR, .string(Name), ".s")
+            ; emit Song Data (unless manually included)
+            .if !.defined(.ident(.concat(.string(Name), "_Sq0")))
+                .include .concat(SONG_DATA_DIR, .string(Name), ".s")
+            .endif
 
             Song_Index .set Song_Index + 1
 
